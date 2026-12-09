@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geovana ♥</title>
+<meta name="description" content="Um cantinho feito pra Geovana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vinho:#7a2440;
+    --rosa:#e8879f;
+    --rosa-claro:#fdf0f3;
+    --creme:#fffaf7;
+    --tinta:#2e2029;
+    --suave:#6f5a63;
+    --dourado:#c9a227;
+    --sombra:0 18px 50px -20px rgba(122,36,64,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--tinta);
+    background:var(--creme);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Fraunces',Georgia,serif}
+  .script{font-family:'Caveat',cursive}
+
+  /* ---------- Corações flutuando ---------- */
+  #coracoes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .coracao{
+    position:absolute;bottom:-40px;font-size:14px;color:var(--rosa);
+    opacity:0;animation:subir linear infinite;
+  }
+  @keyframes subir{
+    0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}
+    12%{opacity:.55}
+    85%{opacity:.35}
+    100%{transform:translateY(-110vh) rotate(320deg) scale(1.05);opacity:0}
+  }
+
+  /* ---------- Abertura ---------- */
+  .abertura{
+    position:relative;z-index:1;
+    min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:2rem 1.25rem 4rem;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(232,135,159,.28), transparent 55%),
+      radial-gradient(circle at 82% 78%, rgba(201,162,39,.18), transparent 50%),
+      linear-gradient(170deg,#fffaf7 0%,#fdf0f3 55%,#fbe4ea 100%);
+  }
+  .abertura::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:90px;
+    background:linear-gradient(transparent,var(--creme));
+  }
+  .selo{
+    font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--vinho);opacity:.8;margin-bottom:1.4rem;
+  }
+  .abertura h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(3.4rem,15vw,8.5rem);
+    line-height:.92;letter-spacing:-.03em;
+    color:var(--vinho);margin-bottom:.6rem;
+  }
+  .abertura h1 em{font-style:italic;font-weight:400;display:block;color:var(--rosa);font-size:.42em;letter-spacing:.02em;margin-top:.5rem}
+  .frase{
+    font-family:'Caveat',cursive;font-size:clamp(1.5rem,6vw,2.4rem);
+    color:var(--suave);max-width:20ch;margin:1.6rem auto 0;
+  }
+  .desce{
+    margin-top:3.5rem;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--vinho);opacity:.65;text-decoration:none;
+  }
+  .desce span{display:block;margin-top:.5rem;font-size:1.3rem;animation:pulinho 1.8s ease-in-out infinite}
+  @keyframes pulinho{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ---------- Estrutura ---------- */
+  section{position:relative;z-index:1;padding:5.5rem 1.25rem}
+  .limite{max-width:1040px;margin:0 auto}
+  .rotulo{
+    font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--rosa);margin-bottom:.9rem;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;
+    letter-spacing:-.02em;color:var(--vinho);margin-bottom:1rem;
+  }
+  .linha{width:52px;height:2px;background:var(--dourado);border-radius:2px;margin-bottom:2rem}
+  p{color:var(--suave);max-width:62ch}
+
+  /* ---------- Contador ---------- */
+  .contador{background:var(--vinho);color:#fff;text-align:center}
+  .contador .rotulo{color:rgba(255,255,255,.6)}
+  .contador h2{color:#fff}
+  .contador .linha{background:var(--rosa);margin-left:auto;margin-right:auto}
+  .contador p{color:rgba(255,255,255,.75);margin:0 auto 2.6rem;text-align:center}
+  .relogio{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;
+    max-width:760px;margin:0 auto;
+  }
+  .caixa{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:1.1rem .5rem;min-width:98px;flex:1 1 98px;
+    backdrop-filter:blur(6px);
+  }
+  .caixa b{
+    display:block;font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.7rem,7vw,2.6rem);line-height:1;color:#fff;
+  }
+  .caixa small{
+    display:block;margin-top:.45rem;font-size:.63rem;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(255,255,255,.55);
+  }
+  .desde{margin-top:2rem;font-family:'Caveat',cursive;font-size:1.5rem;color:var(--rosa)}
+
+  /* ---------- Galeria ---------- */
+  .galeria{display:grid;gap:1.1rem;grid-template-columns:repeat(12,1fr)}
+  .quadro{
+    position:relative;overflow:hidden;border-radius:20px;
+    box-shadow:var(--sombra);background:#f3e6ea;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s;
+  }
+  .quadro img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .quadro:hover{transform:translateY(-6px);box-shadow:0 26px 60px -22px rgba(122,36,64,.5)}
+  .quadro:hover img{transform:scale(1.055)}
+  .legenda{
+    position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.1rem .95rem;
+    background:linear-gradient(transparent,rgba(46,32,41,.82));
+    color:#fff;font-size:.86rem;line-height:1.4;
+  }
+  .legenda b{font-family:'Caveat',cursive;font-size:1.28rem;font-weight:700;display:block}
+  .g4{grid-column:span 4}
+  .g5{grid-column:span 5}
+  .g6{grid-column:span 6}
+  .g7{grid-column:span 7}
+  .g8{grid-column:span 8}
+  .g12{grid-column:span 12}
+  .alto{aspect-ratio:4/5}
+  .medio{aspect-ratio:1/1}
+  .largo{aspect-ratio:16/10}
+  .panorama{aspect-ratio:21/9}
+  @media(max-width:760px){
+    .g4,.g5,.g6,.g7,.g8{grid-column:span 12}
+    .alto,.medio{aspect-ratio:4/5}
+  }
+
+  /* ---------- Motivos ---------- */
+  .motivos{background:var(--rosa-claro)}
+  .lista{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin-top:1rem}
+  .motivo{
+    background:var(--creme);border-radius:18px;padding:1.5rem 1.4rem;
+    border:1px solid rgba(122,36,64,.09);
+    box-shadow:0 12px 30px -22px rgba(122,36,64,.45);
+  }
+  .motivo .n{
+    font-family:'Fraunces',serif;font-size:1.05rem;color:var(--dourado);
+    display:block;margin-bottom:.5rem;
+  }
+  .motivo h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--vinho);margin-bottom:.35rem}
+  .motivo p{font-size:.94rem}
+
+  /* ---------- Carta ---------- */
+  .carta{
+    background:
+      radial-gradient(circle at 85% 10%, rgba(232,135,159,.22), transparent 55%),
+      var(--creme);
+  }
+  .papel{
+    background:#fff;border-radius:22px;padding:clamp(1.6rem,5vw,3.2rem);
+    box-shadow:var(--sombra);border:1px solid rgba(122,36,64,.08);
+    position:relative;overflow:hidden;
+  }
+  .papel::before{
+    content:"♥";position:absolute;right:-14px;top:-24px;
+    font-size:9rem;color:var(--rosa-claro);line-height:1;
+  }
+  .papel p{position:relative;font-size:1.04rem;line-height:1.85;margin-bottom:1.15rem;color:#4a3841}
+  .papel p:last-of-type{margin-bottom:0}
+  .assinatura{
+    font-family:'Caveat',cursive;font-size:2rem;color:var(--vinho);
+    margin-top:1.8rem;position:relative;
+  }
+
+  /* ---------- Rodapé ---------- */
+  footer{
+    position:relative;z-index:1;text-align:center;padding:3.5rem 1.25rem;
+    border-top:1px solid rgba(122,36,64,.1);
+  }
+  footer p{font-size:.85rem;margin:0 auto;color:var(--suave)}
+  .bate{display:inline-block;color:var(--rosa);animation:batida 1.6s ease-in-out infinite;font-size:1.1rem}
+  @keyframes batida{0%,100%{transform:scale(1)}14%{transform:scale(1.28)}28%{transform:scale(1)}42%{transform:scale(1.2)}56%{transform:scale(1)}}
+
+  /* aparição suave */
+  .surge{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .surge.visivel{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .surge{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="coracoes" aria-hidden="true"></div>
+
+<!-- ============ ABERTURA ============ -->
+<header class="abertura">
+  
+  <h1 class="serif">Geovana<em>Você é a melhor coisa que já me aconteceu, por isso vou escolher Estar com você sempre</em></h1>
+  
+  <a class="desce" href="#tempo">Rola aí<span>↓</span></a>
+</header>
+
+<!-- ============ CONTADOR ============ -->
+<section class="contador" id="tempo">
+  <div class="limite">
+    <p class="rotulo">A gente junto há</p>
+    <h2 class="serif">Tempo que passou rápido<br>com você</h2>
+    <div class="linha"></div>
+    
+    <div class="relogio" id="relogio">
+      <div class="caixa"><b id="dias">—</b><small>dias</small></div>
+      <div class="caixa"><b id="horas">—</b><small>horas</small></div>
+      <div class="caixa"><b id="min">—</b><small>minutos</small></div>
+      <div class="caixa"><b id="seg">—</b><small>segundos</small></div>
+    </div>
+    <p class="desde" id="desde"></p>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section>
+  <div class="limite">
+    <p class="rotulo surge">Nossas fotos</p>
+    <h2 class="serif surge">Fotos que eu<br>espero nunca perder</h2>
+    <div class="linha surge"></div>
+    <p class="surge" style="margin-bottom:2.4rem">Os melhores dias foram com você, e sempre que vejo essas fotos agradeço a Deus e fico feliz por ter você na minha vida.</p>
+
+    <div class="galeria">
+
+      <figure class="quadro g7 largo surge">
+        <img src="fotos/foto-01.jpg" alt="Nós dois na floresta, com um coração desenhado por cima da foto" loading="lazy">
+        <figcaption class="legenda"><b></b>KKKKKKKKK só de lembrar desse meu aniversário eu fico feliz, você fez esse dia ser muito mais especial</figcaption>
+      </figure>
+
+      <figure class="quadro g5 alto surge">
+        <img src="fotos/foto-02.jpg" alt="Nós dois no ônibus, ela deitada no meu ombro com sono" loading="lazy">
+        
+      </figure>
+
+      <figure class="quadro g5 alto surge">
+        <img src="fotos/foto-03.jpg" alt="Selfie nossa no ônibus, os dois de boca aberta rindo" loading="lazy">
+        
+      </figure>
+
+      <figure class="quadro g7 largo surge">
+        <img src="fotos/foto-04.jpg" alt="Nós dois sentados na sala de aula, ela escondida atrás do suéter" loading="lazy">
+        <figcaption class="legenda"><b>Sempre fico feio em foto que você tira, impressionante</figcaption>
+      </figure>
+
+    
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ============ CARTA ============ -->
+<section class="carta">
+  <div class="limite">
+    
+    <div class="linha surge"></div>
+    <div class="papel surge">
+      <p>Geovana,</p>
+      <p>apesar das dificuldades que a gente passa, eu quero te lembrar que apesar de tudo eu te amo muito, e sempre vou querer estar do seu lado em qualquer situação.</p>
+      <p>Sempre que eu passo o dia com você, ele fica mais leve e passa mais rápido, por que tudo com você é melhor.</p>
+      <p>Fiz esse site só pra treinar, e aproveitei pra tentar demonstrar um pouco do quanto eu te amo. Espero ficar o resto da vida com você<div class=""></div></p>
+   
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="bate">♥</span></p>
+  
+</footer>
+
+<script>
+/* ---- corações flutuando ---- */
+(function(){
+  const campo = document.getElementById('coracoes');
+  const simbolos = ['♥','♥','♡','✿'];
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduz) return;
+  const total = window.innerWidth < 700 ? 11 : 18;
+  for(let i=0;i<total;i++){
+    const c = document.createElement('span');
+    c.className = 'coracao';
+    c.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    c.style.left = (Math.random()*100) + '%';
+    c.style.fontSize = (10 + Math.random()*16) + 'px';
+    c.style.animationDuration = (13 + Math.random()*14) + 's';
+    c.style.animationDelay = (-Math.random()*22) + 's';
+    c.style.color = Math.random() > .35 ? 'var(--rosa)' : 'var(--dourado)';
+    campo.appendChild(c);
+  }
+})();
+
+/* ---- contador ---- */
+(function(){
+  /* Troque esta data pelo dia em que vocês começaram a namorar */
+  const INICIO = new Date('2026-03-12T12:00:00');
+
+  const dias = document.getElementById('dias');
+  const horas = document.getElementById('horas');
+  const min = document.getElementById('min');
+  const seg = document.getElementById('seg');
+  const desde = document.getElementById('desde');
+
+  const fmt = new Intl.DateTimeFormat('pt-BR', {day:'2-digit', month:'long', year:'numeric'});
+  desde.textContent = 'Desde ' + fmt.format(INICIO);
+
+  function atualiza(){
+    const agora = new Date();
+    let ms = agora - INICIO;
+    if(ms < 0){ ms = 0; }
+    const s = Math.floor(ms/1000);
+    dias.textContent = Math.floor(s/86400);
+    horas.textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+    min.textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+    seg.textContent = String(s%60).padStart(2,'0');
+  }
+  atualiza();
+  setInterval(atualiza, 1000);
+})();
+
+/* ---- aparição ao rolar ---- */
+(function(){
+  const alvos = document.querySelectorAll('.surge');
+  if(!('IntersectionObserver' in window)){
+    alvos.forEach(function(e){ e.classList.add('visivel'); });
+    return;
+  }
+  const obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('visivel');
+        obs.unobserve(en.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  alvos.forEach(function(e, i){
+    e.style.transitionDelay = ((i % 6) * 70) + 'ms';
+    obs.observe(e);
+  });
+})();
+</script>
+</body>
+</html>
